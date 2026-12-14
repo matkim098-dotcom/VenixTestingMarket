@@ -1,0 +1,1018 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VENIX STORE — Robux Marketplace</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #10110e;
+  --surface: #191a16;
+  --surface2: #20221d;
+  --white: #f4f3ed;
+  --muted: #93958a;
+  --lime: #d2fa72;
+  --line: rgba(255,255,255,.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Satoshi', sans-serif;
+  overflow-x: hidden;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* BACKGROUND */
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: #c4f65a;
+  opacity: .045;
+  filter: blur(160px);
+  border-radius: 50%;
+  top: 100px;
+  left: -250px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* NAVBAR */
+
+nav {
+  height: 86px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -1.8px;
+}
+
+.logo span { color: var(--lime); }
+
+.logo-small {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  display: block;
+  margin-top: -4px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-link {
+  color: #aaa99f;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-link:hover { color: var(--lime); }
+
+.status {
+  border: 1px solid rgba(210,250,114,.25);
+  color: var(--lime);
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.status i {
+  display: inline-block;
+  background: var(--lime);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 95px 0 75px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--lime);
+}
+
+h1 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: .92;
+  letter-spacing: -5px;
+  font-weight: 600;
+}
+
+h1 span {
+  color: var(--lime);
+  display: block;
+}
+
+.hero-desc {
+  max-width: 430px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+  margin: 28px 0 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-main {
+  border: none;
+  background: var(--lime);
+  color: #17190f;
+  padding: 16px 25px;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 13px;
+  transition: .25s;
+}
+
+.btn-main:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px #d2fa7230;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: white;
+  padding: 16px 23px;
+  border-radius: 7px;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.btn-outline:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+  position: relative;
+  background: linear-gradient(145deg,#282b20,#181a15 65%);
+  border: 1px solid #ffffff15;
+  border-radius: 20px;
+  min-height: 330px;
+  padding: 35px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-visual::after {
+  content: "R$";
+  position: absolute;
+  right: -20px;
+  bottom: -100px;
+  font-family: 'Clash Display';
+  font-size: 290px;
+  font-weight: 700;
+  color: #d2fa7209;
+  transform: rotate(-15deg);
+}
+
+.visual-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1;
+}
+
+.visual-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a9ac9c;
+}
+
+.visual-icon {
+  color: var(--lime);
+  font-size: 24px;
+}
+
+.visual-number {
+  font-family: 'Clash Display';
+  font-size: 75px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -4px;
+  z-index: 1;
+}
+
+.visual-number span {
+  color: var(--lime);
+}
+
+.visual-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1;
+}
+
+.visual-bottom p {
+  color: #a6a99b;
+  font-size: 12px;
+}
+
+/* INFO STRIP */
+
+.info-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  padding: 23px 0;
+  margin-bottom: 100px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  border-right: 1px solid var(--line);
+}
+
+.info-item:last-child { border: none; }
+
+.info-icon {
+  color: var(--lime);
+  font-size: 19px;
+}
+
+.info-item strong {
+  font-size: 12px;
+  display: block;
+}
+
+.info-item small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* PRODUCTS */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.section-kicker {
+  font-size: 10px;
+  color: var(--lime);
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  font-family: 'Clash Display';
+  font-size: clamp(35px,5vw,54px);
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.search {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: white;
+  outline: none;
+  padding: 13px 16px;
+  width: 190px;
+  font-size: 12px;
+}
+
+.search:focus { border-color: var(--lime); }
+
+.filter-row {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter {
+  padding: 9px 17px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 11px;
+  transition: .2s;
+}
+
+.filter.active,
+.filter:hover {
+  background: var(--lime);
+  color: #17190f;
+  border-color: var(--lime);
+  font-weight: 800;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+}
+
+.product {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 23px 20px 20px;
+  min-height: 185px;
+  transition: .25s;
+  overflow: hidden;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  border-color: #d2fa7260;
+  background: #20231b;
+}
+
+.product.selected {
+  border-color: var(--lime);
+  background: #25291d;
+}
+
+.product-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--lime);
+  color: #17190f;
+  padding: 6px 11px;
+  border-radius: 0 11px 0 9px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.robux-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.robux {
+  font-family: 'Clash Display';
+  font-size: 35px;
+  letter-spacing: -1px;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.price {
+  font-family: 'Space Grotesk';
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.choose {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--lime);
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  font-size: 17px;
+  transition: .2s;
+}
+
+.product:hover .choose,
+.product.selected .choose {
+  background: var(--lime);
+  color: #15170f;
+  border-color: var(--lime);
+}
+
+/* ORDER */
+
+.order-section {
+  margin: 90px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.order-text h2 {
+  font-family: 'Clash Display';
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.order-text p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 18px;
+  max-width: 400px;
+}
+
+.order-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.order-head span { color: var(--lime); }
+
+.order-content {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+
+.order-content small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.order-content h3 {
+  font-family: 'Clash Display';
+  font-size: 42px;
+  margin-top: 4px;
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 23px 0;
+}
+
+.order-total small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.order-total strong {
+  font-family: 'Clash Display';
+  font-size: 30px;
+  color: var(--lime);
+}
+
+.copy-btn {
+  background: var(--lime);
+  border: none;
+  width: 100%;
+  padding: 16px;
+  border-radius: 7px;
+  font-weight: 800;
+  color: #15170f;
+  transition: .2s;
+}
+
+.copy-btn:hover { filter: brightness(.9); }
+
+.copy-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 35px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+footer p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.footer-brand {
+  font-family: 'Clash Display';
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.footer-brand span { color: var(--lime); }
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%,30px);
+  background: var(--lime);
+  color: #15170f;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 14px 23px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: .3s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 70px 0 50px;
+    gap: 35px;
+  }
+
+  h1 {
+    font-size: clamp(60px,14vw,90px);
+  }
+
+  .hero-visual { min-height: 260px; }
+
+  .info-strip {
+    margin-bottom: 75px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .order-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:500px) {
+  nav { height: 72px; }
+
+  .nav-link { display: none; }
+
+  .logo { font-size: 25px; }
+
+  .hero { padding-top: 60px; }
+
+  h1 { letter-spacing: -3px; }
+
+  .info-strip { padding: 17px 0; }
+
+  .info-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+  }
+
+  .info-item strong { font-size: 10px; }
+  .info-item small { font-size: 9px; }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search { width: 100%; }
+
+  .products { gap: 9px; }
+
+  .product {
+    padding: 19px 13px;
+    min-height: 165px;
+  }
+
+  .robux { font-size: 29px; }
+  .price { font-size: 15px; }
+
+  .product-tag {
+    font-size: 8px;
+    padding: 5px 7px;
+  }
+
+  .order-text h2 { font-size: 42px; }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+  <div>
+    <div class="logo">VENIX<span>.</span></div>
+    <span class="logo-small">DIGITAL STORE</span>
+  </div>
+
+  <div class="nav-right">
+    <a href="#prices" class="nav-link">Prices</a>
+    <a href="#order" class="nav-link">Order</a>
+    <div class="status"><i></i> STORE ONLINE</div>
+  </div>
+</nav>
+
+<section class="hero">
+
+  <div>
+    <div class="eyebrow">WELCOME TO VENIX STORE</div>
+
+    <h1>
+      LEVEL UP
+      <span>YOUR GAME.</span>
+    </h1>
+
+    <p class="hero-desc">
+      Your favourite Robux packages, all in one place.
+      Choose your package, check the price and prepare
+      your order with ease.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn-main" onclick="document.getElementById('prices').scrollIntoView({behavior:'smooth'})">
+        EXPLORE PACKAGES ↗
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+        MY ORDER
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-top">
+      <span class="visual-label">VENIX EXCLUSIVE COLLECTION</span>
+      <span class="visual-icon">✳</span>
+    </div>
+
+    <div>
+      <div class="visual-label">YOUR NEXT LEVEL STARTS HERE</div>
+      <div class="visual-number">R<span>§</span>BX</div>
+    </div>
+
+    <div class="visual-bottom">
+      <p>ROBLOX CURRENCY<br>MADE SIMPLE.</p>
+      <span style="color:var(--lime);font-size:12px">VNX / 001</span>
+    </div>
+  </div>
+
+</section>
+
+<div class="info-strip">
+  <div class="info-item">
+    <span class="info-icon">✳</span>
+    <div>
+      <strong>FAST PROCESS</strong>
+      <small>1–5 minutes</small>
+    </div>
+  </div>
+
+  <div class="info-item">
+    <span class="info-icon">◇</span>
+    <div>
+      <strong>SAFE SERVICE</strong>
+      <small>Customer care</small>
+    </div>
+  </div>
+
+  <div class="info-item">
+    <span class="info-icon">↗</span>
+    <div>
+      <strong>LOCAL STORE</strong>
+      <small>Malaysia service</small>
+    </div>
+  </div>
+</div>
+
+<section id="prices">
+
+  <div class="section-heading">
+    <div>
+      <div class="section-kicker">01 — OUR COLLECTION</div>
+      <h2>Choose your<br>Robux package.</h2>
+      <p>Find the perfect package for your game.</p>
+    </div>
+
+    <input
+      type="number"
+      id="search"
+      class="search"
+      placeholder="Search Robux..."
+      min="1"
+      oninput="filterProducts()"
+    >
+  </div>
+
+  <div class="filter-row">
+    <button class="filter active" onclick="setFilter('all',this)">All Packages</button>
+    <button class="filter" onclick="setFilter('small',this)">Starter</button>
+    <button class="filter" onclick="setFilter('medium',this)">Popular</button>
+    <button class="filter" onclick="setFilter('large',this)">Premium</button>
+  </div>
+
+  <div class="products" id="products"></div>
+
+</section>
+
+<section class="order-section" id="order">
+
+  <div class="order-text">
+    <div class="section-kicker">02 — YOUR SELECTION</div>
+    <h2>Your next<br>purchase.</h2>
+    <p>
+      Select any package from our collection.
+      Your selected Robux and total price will
+      automatically appear here.
+    </p>
+  </div>
+
+  <div class="order-box">
+
+    <div class="order-head">
+      <span>ORDER SUMMARY</span>
+      <span>VENIX / V1</span>
+    </div>
+
+    <div class="order-content">
+      <small>SELECTED PACKAGE</small>
+      <h3 id="selectedRobux">NOT SELECTED</h3>
+      <small id="selectedLabel">Choose a package to continue</small>
+    </div>
+
+    <div class="order-total">
+      <div>
+        <small>TOTAL PRICE</small>
+      </div>
+      <strong id="selectedPrice">RM 0.00</strong>
+    </div>
+
+    <button class="copy-btn" id="copyBtn" onclick="copyOrder()" disabled>
+      COPY MY ORDER ↗
+    </button>
+
+  </div>
+
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">VENIX<span>.</span></div>
+      <p>YOUR TRUSTED DIGITAL STORE.</p>
+    </div>
+    <p>© 2026 VENIX STORE. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+</div>
+
+<div class="toast" id="toast">ORDER COPIED SUCCESSFULLY!</div>
+
+<script>
+
+const packages = [
+  {robux:50,price:3.20},
+  {robux:100,price:5.00},
+  {robux:200,price:9.00},
+  {robux:300,price:13.00},
+  {robux:400,price:17.00},
+  {robux:600,price:24.00},
+  {robux:700,price:28.00},
+  {robux:800,price:31.00},
+  {robux:900,price:36.00},
+  {robux:1000,price:39.00},
+  {robux:2000,price:78.00},
+  {robux:3000,price:115.00},
+  {robux:4000,price:155.00},
+  {robux:5000,price:192.00}
+];
+
+let selected = null;
+let currentFilter = 'all';
+
+function category(r) {
+  if (r <= 400) return 'small';
+  if (r <= 1000) return 'medium';
+  return 'large';
+}
+
+function renderProducts() {
+  const container = document.getElementById('products');
+
+  const query = document.getElementById('search').value;
+
+  const filtered = packages.filter(p => {
+    const matchSearch = String(p.robux).includes(query);
+    const matchFilter = currentFilter === 'all' ||
+      category(p.robux) === currentFilter;
+
+    return matchSearch && matchFilter;
+  });
+
+  container.innerHTML = '';
+
+  if (!filtered.length) {
+    container.innerHTML =
+      '<p style="color:#999;padding:25px;grid-column:1/-1">No packages found.</p>';
+    return;
+  }
+
+  filtered.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'product' +
+      (selected && selected.robux === p.robux ? ' selected' : '');
+
+    let tag = '';
+
+    if (p.robux === 1000) tag = '<div class="product-tag">POPULAR</div>';
+    if (p.robux === 5000) tag = '<div class="product-tag">MAX VALUE</div>';
+
+    card.innerHTML = `
+      ${tag}
+      <div class="robux-label">ROBUX PACKAGE</div>
+      <div class="robux">${p.robux.toLocaleString('en-US')}</div>
+      <div class="product-bottom">
+        <div class="price">RM ${p.price.toFixed(2)}</div>
+        <button class="choose" aria-label="Select ${p.robux} Robux">↗</button>
+      </div>
+    `;
+
+    card.addEventListener('click', () => selectPackage(p));
+    container.appendChild(card);
+  });
+}
+
+function selectPackage(p) {
+  selected = p;
+
+  document.getElementById('selectedRobux').textContent =
+    p.robux.toLocaleString('en-US') + ' ROBUX';
+
+  document.getElementById('selectedLabel').textContent =
+    'VENIX ROBUX PACKAGE';
+
+  document.getElementById('selectedPrice').textContent =
+    'RM ' + p.price.toFixed(2);
+
+  document.getElementById('copyBtn').disabled = false;
+
+  renderProducts();
+
+  document.getElementById('order').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+function setFilter(filter, button) {
+  currentFilter = filter;
+
+  document.querySelectorAll('.filter').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  button.classList.add('active');
+  renderProducts();
+}
+
+function filterProducts() {
+  renderProducts();
+}
+
+async function copyOrder() {
+  if (!selected) return;
+
+  const text =
+    'VENIX STORE - ORDER\n' +
+    'Robux: ' + selected.robux + '\n' +
+    'Price: RM ' + selected.price.toFixed(2) + '\n' +
+    'Please confirm my order.';
+
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  }
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+renderProducts();
+
+</script>
+
+</body>
+</html>
